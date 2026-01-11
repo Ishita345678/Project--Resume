@@ -1,5 +1,55 @@
 import './style.css'
 
+/*const SCREEN = 'guardian' // change to 'home' to switch
+if (SCREEN === 'guardian') {
+  app.innerHTML = `
+    <div class="min-h-screen bg-gray-100 flex justify-center">
+      <div class="w-full max-w-sm px-4 py-6">
+
+        <!-- Emergency Banner -->
+        <div class="bg-red-600 text-white rounded-2xl p-4 mb-4">
+          <h1 class="font-semibold text-lg">SOS ACTIVE</h1>
+          <p class="text-sm opacity-90">
+            Ishita triggered an emergency alert
+          </p>
+        </div>
+
+        <!-- Location Card -->
+        <div class="bg-white rounded-xl shadow p-4 mb-4">
+          <p class="text-sm text-gray-500">Last known location</p>
+          <p class="font-medium mt-1">
+            Near Apollo Medical, Seawoods Road
+          </p>
+          <p class="text-xs text-gray-400 mt-1">
+            Updated 1 minute ago
+          </p>
+        </div>
+
+        <!-- AI Context -->
+        <div class="bg-white rounded-xl shadow p-4 mb-4">
+          <p class="text-sm font-medium mb-1">AI Context</p>
+          <p class="text-sm text-gray-600">
+            User has been stationary for 4 minutes in a residential area.
+            Time of day and movement pattern indicate potential risk.
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-3">
+          <button class="bg-blue-600 text-white py-3 rounded-xl">
+            Call User
+          </button>
+          <button class="bg-black text-white py-3 rounded-xl">
+            Navigate
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `
+}
+  */
+
 const app = document.getElementById('app')
 
 app.innerHTML = `
