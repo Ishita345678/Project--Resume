@@ -1,13 +1,19 @@
 import { useState } from "react"
-import Home from "./Home"
-import Guardian from "./Guardian"
+import Home from "./pages/Home"
+import SOSActive from "./pages/SOSActive"
 
 export default function App() {
-  const [screen, setScreen] = useState("home")
+  const [activeSOS, setActiveSOS] = useState(null)
 
-  return screen === "home" ? (
-    <Home onSOS={() => setScreen("guardian")} />
-  ) : (
-    <Guardian />
+  console.log("APP STATE 👉", activeSOS)
+
+  return (
+    <>
+      {activeSOS ? (
+        <SOSActive onCancel={() => setActiveSOS(null)} />
+      ) : (
+        <Home onTriggered={setActiveSOS} />
+      )}
+    </>
   )
 }
