@@ -9,10 +9,13 @@ export default function App() {
 
   return (
     <>
-      {activeSOS ? (
-        <SOSActive onCancel={() => setActiveSOS(null)} />
+      {!activeSOS ? (
+        <Home onTriggered={(sosData) => setActiveSOS(sosData)} />
       ) : (
-        <Home onTriggered={setActiveSOS} />
+        <SOSActive
+          sos={activeSOS}
+          onCancel={() => setActiveSOS(null)}
+        />
       )}
     </>
   )

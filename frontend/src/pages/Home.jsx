@@ -17,6 +17,7 @@ export default function Home({ onTriggered }) {
     })
 
     const data = await res.json()
+    console.log("SOS CREATED 👉", data)
     onTriggered(data)
   }
 
