@@ -10,10 +10,13 @@ const app = express()
 // 🔥 MIDDLEWARE FIRST
 app.use(cors())
 app.use(express.json())
+app.use("/api/guardians", require("./routes/guardian.routes"))
 app.use(express.urlencoded({ extended: true }))
 
 // 🔥 ROUTES AFTER MIDDLEWARE
 app.use("/api/sos", sosRoutes)
+app.use("/api/conversations", require("./routes/conversationRoutes"))
+app.use("/api/messages", require("./routes/messageRoutes"))
 
 app.get("/", (req, res) => {
   res.send("SafeShe Backend Running")
