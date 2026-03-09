@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
+import { io } from "socket.io-client"
+
+const socket = io("http://localhost:5000")
 
 export default function Chat() {
   const { conversationId } = useParams()
@@ -11,6 +14,18 @@ export default function Chat() {
 
   useEffect(() => {
     fetchMessages()
+
+    socket.emit("join_conversation", conversationId)
+
+    socket.on("receive_message", (msg) => {
+      if (msg.conversationId === conversationId) {
+        setMessages((prev) => [...prev, msg])
+      }
+    })
+
+    return () => {
+      socket.off("receive_message")
+    }
   }, [conversationId])
 
   async function fetchMessages() {
@@ -48,6 +63,7 @@ export default function Chat() {
     const data = await res.json()
 
     if (res.ok) {
+      socket.emit("send_message", data)
       setMessages((prev) => [...prev, data])
       setInput("")
     }
@@ -87,6 +103,7 @@ export default function Chat() {
           Send
         </button>
       </div>
+
     </div>
   )
 }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react"
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"
+import "leaflet/dist/leaflet.css"
 
 export default function Location() {
   const [location, setLocation] = useState(null)
@@ -12,11 +14,11 @@ export default function Location() {
       return
     }
 
-    navigator.geolocation.getCurrentPosition(
+    const watchId = navigator.geolocation.watchPosition(
       (position) => {
         setLocation({
-          lat: position.coords.latitude.toFixed(5),
-          lng: position.coords.longitude.toFixed(5),
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
           accuracy: Math.round(position.coords.accuracy),
         })
         setLoading(false)
@@ -30,6 +32,8 @@ export default function Location() {
         timeout: 10000,
       }
     )
+
+    return () => navigator.geolocation.clearWatch(watchId)
   }, [])
 
   return (
@@ -55,15 +59,28 @@ export default function Location() {
         </div>
       </div>
 
-      {/* MAP PLACEHOLDER */}
-      <div className="bg-[#fff0f4] rounded-3xl h-64 flex flex-col items-center justify-center mb-6">
-        <div className="w-14 h-14 rounded-full bg-pink-200 flex items-center justify-center mb-3">
-          📍
-        </div>
-        <p className="font-medium text-gray-700">Map View</p>
-        <p className="text-sm text-gray-400">
-          Live location will appear here
-        </p>
+      {/* MAP */}
+      <div className="rounded-3xl overflow-hidden h-64 mb-6">
+        {location ? (
+          <MapContainer
+            center={[location.lat, location.lng]}
+            zoom={15}
+            style={{ height: "100%", width: "100%" }}
+          >
+            <TileLayer
+              attribution="© OpenStreetMap"
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+
+            <Marker position={[location.lat, location.lng]}>
+              <Popup>You are here</Popup>
+            </Marker>
+          </MapContainer>
+        ) : (
+          <div className="h-full flex items-center justify-center bg-[#fff0f4]">
+            Loading map...
+          </div>
+        )}
       </div>
 
       {/* CURRENT LOCATION CARD */}
@@ -88,7 +105,7 @@ export default function Location() {
           <div className="text-sm text-gray-700 space-y-1">
             <p>
               <span className="text-gray-400">Coordinates:</span>{" "}
-              {location.lat}, {location.lng}
+              {location.lat.toFixed(5)}, {location.lng.toFixed(5)}
             </p>
             <p>
               <span className="text-gray-400">Accuracy:</span>{" "}
